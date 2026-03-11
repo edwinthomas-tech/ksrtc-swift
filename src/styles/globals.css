@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── GOOGLE FONTS ALREADY IN index.html ── */
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar        { width: 5px; }
+  ::-webkit-scrollbar-track  { @apply bg-cream; }
+  ::-webkit-scrollbar-thumb  { @apply bg-border rounded; }
+
+  ::selection {
+    @apply bg-gold/20 text-forest;
+  }
+}
+
+@layer components {
+
+  /* ── TYPOGRAPHY ── */
+  .heading-xl  { @apply font-serif text-4xl md:text-5xl text-forest leading-tight; }
+  .heading-lg  { @apply font-serif text-3xl text-forest leading-tight; }
+  .heading-md  { @apply font-serif text-2xl text-forest; }
+  .label-upper { @apply font-sans text-[11px] font-semibold tracking-[0.14em] uppercase text-muted; }
+  .body-sm     { @apply font-sans text-[13px] text-charcoal leading-relaxed; }
+
+  /* ── ORNAMENT DIVIDER ── */
+  .ornament {
+    @apply flex items-center gap-3 mb-4;
+  }
+  .ornament-line  { @apply flex-none w-10 h-px bg-border; }
+  .ornament-label { @apply font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-gold; }
+
+  /* ── BUTTONS ── */
+  .btn-forest {
+    @apply relative overflow-hidden bg-forest text-ivory font-sans font-semibold
+           text-[13px] tracking-[0.08em] uppercase border-none cursor-pointer
+           transition-all duration-200 rounded-lg px-6 py-3
+           hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(30,61,47,0.25)];
+  }
+  .btn-forest::after {
+    content: '';
+    @apply absolute inset-0 bg-leaf -translate-x-full transition-transform duration-300;
+  }
+  .btn-forest:hover::after { @apply translate-x-0; }
+  .btn-forest > span       { @apply relative z-10 flex items-center gap-2; }
+
+  .btn-gold {
+    @apply bg-gold text-white font-sans font-semibold text-[13px] tracking-[0.08em]
+           uppercase border-none cursor-pointer transition-all duration-200 rounded-lg
+           px-6 py-3 hover:bg-saffron hover:-translate-y-px hover:shadow-gold;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-forest border border-forest font-sans font-medium
+           text-[13px] tracking-[0.06em] cursor-pointer transition-all duration-200
+           rounded-lg px-5 py-[10px] hover:bg-forest hover:text-ivory;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-muted border border-border-light font-sans text-[13px]
+           cursor-pointer transition-all duration-200 rounded-lg px-5 py-[10px]
+           hover:border-border hover:text-charcoal;
+  }
+
+  /* ── INPUTS ── */
+  .k-input {
+    @apply w-full bg-white border border-border-light rounded-lg text-ink
+           font-sans text-[14px] px-4 py-[13px] outline-none
+           transition-all duration-200
+           focus:border-forest focus:ring-2 focus:ring-forest/10
+           placeholder:text-[#B0A89A];
+  }
+
+  /* ── CARDS ── */
+  .card {
+    @apply bg-white border border-border-light rounded-xl shadow-card
+           transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-card-hover hover:border-border;
+  }
+
+  /* ── BUS CARD ── */
+  .bus-card {
+    @apply card card-hover cursor-pointer overflow-hidden relative;
+  }
+  .bus-card::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-[3px] bg-gold scale-y-0
+           origin-bottom transition-transform duration-300;
+  }
+  .bus-card:hover::before { @apply scale-y-100; }
+
+  /* ── BADGES ── */
+  .badge {
+    @apply font-sans text-[10px] font-semibold tracking-[0.1em] uppercase px-[10px] py-[3px] rounded-[3px];
+  }
+  .badge-ac      { @apply bg-leaf/10 text-leaf; }
+  .badge-sleeper { @apply bg-gold/10 text-gold; }
+  .badge-express { @apply bg-rust/10 text-rust; }
+  .badge-live    { @apply bg-leaf/10 text-leaf; }
+  .badge-confirm { @apply bg-leaf/10 text-leaf; }
+
+  /* ── SEATS ── */
+  .seat {
+    @apply w-[38px] h-[38px] rounded-t-[8px] rounded-b-[5px] border-[1.5px]
+           cursor-pointer transition-all duration-150
+           flex items-center justify-center text-[11px] font-sans font-semibold;
+  }
+  .seat-available {
+    @apply border-border-light bg-ivory text-muted
+           hover:border-forest hover:bg-forest/5 hover:text-forest hover:scale-110;
+  }
+  .seat-booked {
+    @apply border-border-light/50 bg-parchment text-border cursor-not-allowed;
+  }
+  .seat-selected {
+    @apply border-gold bg-gold/10 text-gold scale-110
+           shadow-[0_0_12px_rgba(200,146,42,0.3)];
+  }
+
+  /* ── ROUTE CHIP ── */
+  .route-chip {
+    @apply inline-flex items-center gap-[6px] px-[14px] py-[6px]
+           bg-cream border border-border rounded-full text-[12px] font-medium
+           text-charcoal cursor-pointer transition-all duration-200
+           hover:bg-forest hover:text-ivory hover:border-forest;
+  }
+
+  /* ── NAV LINK ── */
+  .nav-link {
+    @apply font-sans text-[13px] font-medium tracking-[0.06em] uppercase
+           text-charcoal cursor-pointer no-underline transition-colors duration-200
+           hover:text-forest relative;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-[3px] left-0 right-0 h-px bg-gold scale-x-0
+           transition-transform duration-200 origin-left;
+  }
+  .nav-link:hover::after { @apply scale-x-100; }
+
+  /* ── STOP NODES (tracking) ── */
+  .stop-node {
+    @apply w-3 h-3 rounded-full border-2 border-border bg-white
+           transition-all duration-500;
+  }
+  .stop-node.passed { @apply border-leaf bg-leaf; }
+  .stop-node.active {
+    @apply border-gold bg-gold
+           shadow-[0_0_0_4px_rgba(200,146,42,0.2)];
+  }
+
+  /* ── SKELETON ── */
+  .skeleton {
+    background: linear-gradient(90deg, #EDE7D9 25%, #DDD5C4 50%, #EDE7D9 75%);
+    background-size: 400px 100%;
+    @apply animate-shimmer rounded;
+  }
+
+  /* ── SECTION BG PATTERNS ── */
+  .tile-pattern {
+    background-image: radial-gradient(circle, rgba(200,146,42,0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ── TICKET ── */
+  .ticket-perf {
+    @apply flex items-center overflow-hidden;
+  }
+  .perf-dot {
+    @apply w-4 h-4 rounded-full bg-ivory border border-border-light flex-none -mx-[9px];
+  }
+  .perf-line {
+    @apply flex-1 border-t-2 border-dashed border-border-light;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
